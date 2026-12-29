@@ -1,43 +1,44 @@
-# 🌿 Nawasena — Web Aplikasi Konseling & Dukungan Kesehatan Mental
+# 🌿 Nawasena — Student Peer Counseling & Mental Health Support Web App
 
-**Nawasena** adalah aplikasi web konseling interaktif yang dilengkapi dengan asisten AI cerdas untuk membantu pengguna mendapatkan ruang bercerita dan informasi dukungan kesehatan mental. Aplikasi ini dikembangkan menggunakan framework **Laravel** dengan integrasi model AI melalui **OpenRouter API** serta database **MySQL**.
+**Nawasena** (*Ruang Curhat Mahasiswa*) is an interactive web-based peer counseling platform equipped with an intelligent AI assistant to provide students with a safe space to share and receive mental health support. Built using the **Laravel** framework, integrated with **OpenRouter API** for AI responses, and powered by a **MySQL** database.
 
-🔗 **Live Demo:** [Buka Aplikasi Nawasena di Wasmer](https://nawasena-app.wasmer.app/)
+🔗 **Live Demo:** [Open Nawasena App on Wasmer](https://nawasena-app.wasmer.app/)
 
 ---
 
-## ✨ Fitur Utama
-* **Asisten Konseling Berbasis AI:** Ruang obrolan interaktif yang didukung integrasi API AI (*OpenRouter*) untuk memberikan respons yang empatik dan informatif.
-* **Manajemen Data & Autentikasi:** Sistem pengelolaan pengguna dan riwayat data berbasis database MySQL.
-* **Antarmuka Web Modern:** Tampilan responsif yang nyaman diakses melalui perangkat desktop maupun mobile.
+## ✨ Key Features
+* **AI-Powered Counseling Assistant:** Interactive chat space integrated with **OpenRouter API** to deliver empathetic, supportive, and informative responses.
+* **Customizable Themes & Bilingual Support:** Supports **Light, Dark, and Pastel** visual modes along with **Indonesian (ID) & English (EN)** language options for user comfort.
+* **Data Management & Authentication:** Secure user management and counseling session history powered by a MySQL database.
+* **Responsive Modern Interface:** Clean, accessible UI designed for both desktop and mobile devices.
 
-## 🛠️ Teknologi yang Digunakan
+## 🛠️ Tech Stack
 * **Backend & Framework:** PHP, Laravel
 * **Database:** MySQL
 * **AI Integration:** OpenRouter API
 * **Frontend:** Blade Templates, HTML5, CSS3, JavaScript
 * **Hosting & Deployment:** Wasmer
 
-## 🚀 Cara Menjalankan Secara Lokal
-1. *Clone* repository ini ke komputer Anda:
+## 🚀 Running Locally
+1. Clone this repository to your local machine:
    ```bash
-   https://github.com/FaniaFalita/nawasena-app.git
+   git clone https://github.com/FaniaFalita/nawasena-app.git
    ```
-2. Masuk ke direktori proyek dan instal dependensi:
+2. Navigate to the project directory and install dependencies:
    ```bash
    cd nawasena-app
    composer install
    ```
-3. Salin file `.env.example` menjadi `.env`, lalu atur koneksi database (`DB_*`) dan kunci API (`OPENROUTER_API_KEY`):
+3. Copy `.env.example` to `.env`, then configure your database credentials (`DB_*`) and API key (`OPENROUTER_API_KEY`):
    ```bash
    cp .env.example .env
    php artisan key:generate
    ```
-4. Jalankan migrasi database dan nyalakan server lokal:
+4. Run database migrations and start the local development server:
    ```bash
    php artisan migrate
    php artisan serve
    ```
 
 ---
-*Dibuat dan dikembangkan oleh [Fania Falita](https://github.com/FaniaFalita) — Tugas Proyek Pengembangan Web.*
+*Designed and developed by [Fania Falita](https://github.com/FaniaFalita) — Final Project for the Desain Interaksi Pengguna (User Interaction Design) Course.*
