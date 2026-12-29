@@ -41,4 +41,4 @@
    ```
 
 ---
-*Designed and developed by [Fania Falita](https://github.com/FaniaFalita) — Final Project for the Desain Interaksi Pengguna (User Interaction Design) Course.*
+*Designed and developed by [Efania Falita Miyarhadi](https://github.com/FaniaFalita) — Final Project for the Desain Interaksi Pengguna (User Interaction Design) Course.*
