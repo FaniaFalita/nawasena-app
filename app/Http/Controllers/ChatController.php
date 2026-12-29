@@ -23,13 +23,36 @@ class ChatController extends Controller
             'history.*.content' => ['required', 'string', 'max:2000'],
         ]);
 
-        // 1. Deteksi krisis lokal di Laravel (seperti kode aslimu)
+        // 1. Coba kirim ke Webhook n8n terlebih dahulu
+        $n8nWebhookUrl = env('N8N_WEBHOOK_URL');
+        if (!empty($n8nWebhookUrl)) {
+            try {
+                $n8nResponse = Http::timeout(12)->post($n8nWebhookUrl, [
+                    'message' => $data['message'],
+                    'lang' => $data['lang'],
+                    'history' => $data['history'] ?? [],
+                ]);
+
+                if ($n8nResponse->successful()) {
+                    $n8nReply = trim((string) $n8nResponse->json('reply'));
+                    if ($n8nReply !== '') {
+                        return response()->json(['reply' => $n8nReply]);
+                    }
+                }
+            } catch (Throwable $e) {
+                Log::warning('n8n webhook unreachable, falling back to local logic.', [
+                    'message' => $e->getMessage(),
+                ]);
+            }
+        }
+
+        // 2. Fallback: deteksi krisis lokal di Laravel (jika n8n offline/timeout)
         $kataKrisis = [
             'bunuh diri', 'mau mati', 'ingin mati', 'pengen mati', 'akhiri hidup',
             'menyakiti diri', 'nyakitin diri', 'self harm', 'suicide', 'kill myself', 'end my life',
         ];
         $teks = mb_strtolower($data['message']);
-        
+
         foreach ($kataKrisis as $kata) {
             if (str_contains($teks, $kata)) {
                 $reply = $data['lang'] === 'en'
@@ -40,7 +63,7 @@ class ChatController extends Controller
             }
         }
 
-        // 2. Jika aman dari krisis, teruskan langsung ke OpenRouter (tanpa n8n)
+        // 3. Fallback: teruskan langsung ke OpenRouter
         try {
             $userMessage = $data['message'];
             $locale = $data['lang'];
@@ -50,7 +73,6 @@ class ChatController extends Controller
                 ? 'You are Nawa, a warm, empathetic, and supportive AI companion for mental well-being in Nawasena. Respond naturally in English.'
                 : 'Kamu adalah Nawa, teman ngobrol AI yang hangat, empatik, dan suportif untuk kesehatan mental di Nawasena. Jawablah dengan bahasa Indonesia yang ramah dan menenangkan.';
 
-            // Susun riwayat percakapan agar AI nyambung dengan konteks sebelumnya
             $messages = [
                 ['role' => 'system', 'content' => $systemPrompt],
             ];
@@ -62,7 +84,6 @@ class ChatController extends Controller
                 ];
             }
 
-            // Pastikan pesan terbaru pengguna masuk di urutan terakhir
             if (empty($history) || end($history)['content'] !== $userMessage) {
                 $messages[] = ['role' => 'user', 'content' => $userMessage];
             }
@@ -108,10 +129,9 @@ class ChatController extends Controller
             'message_text' => ['required', 'string']
         ]);
 
-        // Simpan pesan bot ke database
         Message::create([
             'conversation_id' => $request->conversation_id,
-            'sender' => 'ai', 
+            'sender' => 'ai',
             'message' => $request->message_text,
         ]);
 
@@ -127,10 +147,9 @@ class ChatController extends Controller
             'conversation_id' => ['required']
         ]);
 
-        // Kirim pesan otomatis sistem berisi nomor bantuan
         Message::create([
             'conversation_id' => $request->conversation_id,
-            'sender' => 'system', 
+            'sender' => 'system',
             'message' => '⚠️ SISTEM: Kami mendeteksi Anda sedang dalam kondisi darurat. Harap hubungi Hotline Kesehatan Mental Kemenkes di 119 ekstensi 8, atau hubungi konselor manusia kami segera.',
         ]);
 
